@@ -1,11 +1,33 @@
+ const menu = {
+    desayuno: {
+        bebidas: [
+            { nombre: "Café solo", precio: 1.50 },
+            { nombre: "Café con leche", precio: 1.80 },
+            { nombre: "Zumo de naranja", precio: 2.50 },
+            { nombre: "Té verde", precio: 1.70 }
+        ],
 
-    const menu = {
-  desayuno: [
-    { nombre: "Tortitas con sirope", precio: 4.50 },
-    { nombre: "Tostada con aguacate", precio: 5.00 },
-    { nombre: "Bol de frutas y yogur", precio: 4.00 },
-    { nombre: "Huevos benedictinos", precio: 6.50 }
-  ],
+        platos: [
+            { nombre: "Tostada con aguacate", precio: 5.00 },
+            { nombre: "Huevos revueltos", precio: 5.50 },
+            { nombre: "Tortitas con sirope", precio: 4.50 },
+            { nombre: "Bowl de yogur y fruta", precio: 4.00 }
+        ],
+
+        dulces: [
+            { nombre: "Croissant", precio: 2.20 },
+            { nombre: "Magdalenas", precio: 2.00 },
+            { nombre: "Tarta casera", precio: 3.50 },
+            { nombre: "Donut", precio: 2.30 }
+        ],
+        extrasDesayuno: [
+            { nombre: "Pan tostado extra", precio: 1.00 },
+            { nombre: "Mantequilla adicional", precio: 0.80 },
+            { nombre: "Mermelada extra", precio: 0.90 },
+            { nombre: "Bacon extra", precio: 2.50 }
+        ]
+    },
+ 
   comida: {
     primeros: [
       { nombre: "Ensalada César", precio: 8.00 },
@@ -36,32 +58,50 @@
 };
 
 const comentarios = {
-  desayuno: [
-    "¡Buena elección! Es el combustible perfecto para empezar el día.",
-    "Excelente elección, es de lo más pedido a estas horas.",
-    "Oído cocina, se lo traigo en un periquete."
+  bebidas: [
+    "Una buena bebida para empezar el día.",
+    "Perfecto para acompañar su desayuno.",
+    "Elección refrescante y equilibrada."
   ],
 
-  primeros: [
+  platos: [
+    "Un desayuno contundente, muy buena elección.",
+    "Perfecto para cargar energías por la mañana.",
+    "Uno de nuestros platos más pedidos."
+  ],
+
+  dulces: [
+    "Un toque dulce siempre viene bien.",
+    "Ideal para darse un capricho por la mañana.",
+    "Perfecto para los más golosos."
+  ],
+
+  extrasDesayuno: [
+    "Buen añadido, completa perfectamente el desayuno.",
+    "Un extra nunca viene mal.",
+    "Perfecto para mejorar su desayuno."
+  ],
+   "primeros": [
     "Muy buena elección para empezar, ¡le va a encantar!",
     "Un plato riquísimo, sale mucho en cocina.",
     "Perfecto, una opción muy equilibrada."
   ],
-  segundos: [
+  "segundos": [
     "¡Plato estrella! Ha elegido usted muy bien.",
     "Excelente elección, nuestro chef le tiene cogido el punto perfecto.",
     "Anotado. Es un plato contundente y con mucho sabor."
   ],
-  postres: [
+  "postres": [
     "¡El broche de oro! No se puede ir sin probar nuestro dulce.",
     "Buena elección, es el favorito de los más golosos.",
     "Un final perfecto para su comida, ¡disfrútelo!"
   ],
-  extras: [
+  "extras": [
     "¡Claro que sí! Un extra siempre alegra el plato.",
     "Anotado, un pequeño capricho nunca viene mal.",
     "Buena idea, eso completa perfectamente su pedido."
   ]
+  
   
 };
 
@@ -135,6 +175,7 @@ function elegirPlato(opciones, categoria, hayIncremento = false){
 
         let precioFinal = hayIncremento ? platoElegido.precio + 1.75 : platoElegido.precio;
 
+
         pedidoFinal.push({
         nombre: platoElegido.nombre,
         precio: precioFinal,
@@ -156,17 +197,27 @@ return pedidoFinal;
 }
 
 function elegirMenuCompleto(bloqueMenu, hayIncremento) {
-    elegirPlato(bloqueMenu.primeros, "primeros", hayIncremento);
-    elegirPlato(bloqueMenu.segundos, "segundos", hayIncremento);
-    elegirPlato(bloqueMenu.postres, "postres",hayIncremento);
-    const quiereExtras = confirm("¿Quieres añadir algun extra?");
+     elegirPlato(bloqueMenu.primeros, "primeros", hayIncremento);
+     elegirPlato(bloqueMenu.segundos, "segundos", hayIncremento);
+     elegirPlato(bloqueMenu.postres, "postres",hayIncremento);
+     const quiereExtras = confirm("¿Quieres añadir algun extra?");
 
-    if (quiereExtras) {
-        elegirPlato(bloqueMenu.extras, "extras", hayIncremento);
-    }
+     if (quiereExtras) {
+         elegirPlato(bloqueMenu.extras, "extras", hayIncremento);
+     }
+
+ }
+function elegirMenuDesayuno(pedidoDesayuno) {
+     elegirPlato(pedidoDesayuno.platos, "platos");
+     elegirPlato(pedidoDesayuno.bebidas, "bebidas");
+     elegirPlato(pedidoDesayuno.dulces, "dulces");
+     const quiereExtras = confirm("¿Quieres añadir algun extra?");
+
+     if (quiereExtras) {
+         elegirPlato(pedidoDesayuno.extrasDesayuno, "extrasDesayuno");
+     }
 
 }
-
 
 
 function mostrarCuenta(){
@@ -193,7 +244,7 @@ function hacerPedido(){
     };
 
     if (seleccion === "desayuno") {
-        elegirPlato(menu.desayuno, "desayuno");
+        elegirMenuDesayuno(menu.desayuno);
     } 
     else if (seleccion === "comida" ){
         elegirMenuCompleto(menu.comida, false);
